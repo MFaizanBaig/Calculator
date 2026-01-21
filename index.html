@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        .calculator {
+            width: 300px;
+            margin: 50px auto;
+            border: 5px solid black;
+            background-color: #C5C6C7;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .display {
+            width: 92%;
+            height: 50px;
+            padding: 10px;
+            font-size: 36px;
+            text-align: right;
+            margin-bottom: 10px;
+            border: 2px solid black;
+            /* border-radius: 10px; */
+
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+        button {
+            padding: 10px;
+            border-radius: 20%;
+            font-size: 25px;
+        }
+        .specialBtn {
+            /* border: 2px solid red; */
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+            border-radius: 100px;
+        }
+        .Btn{
+            background-color: rgb(236, 12, 12);
+            color: white;
+            border-radius: 20px;
+        }
+        .operator{
+            background-color: rgb(0, 255, 234);
+            /* color: white; */
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" class="display" id="num"/>
+        <div class="specialBtn">
+            <button class="Btn" onclick="removeValue()">AC</button>
+            <button class="Btn" onclick="removeLastValue()">C</button>
+        </div>
+        <div class="buttons">
+            <button class="" onclick="getValue('7')">7</button>
+            <button class="" onclick="getValue('8')">8</button>
+            <button class="" onclick="getValue('9')">9</button>
+            <button class="operator" onclick="getValue('/')">/</button>
+            <button class="" onclick="getValue('4')">4</button>
+            <button class="" onclick="getValue('5')">5</button>
+            <button class="" onclick="getValue('6')">6</button>
+            <button class="operator" onclick="getValue('*')">*</button>
+            <button class="" onclick="getValue('1')">1</button>
+            <button class="" onclick="getValue('2')">2</button>
+            <button class="" onclick="getValue('3')">3</button>
+            <button class="operator" onclick="getValue('-')">-</button>
+            <button class="" onclick="getValue('0')">0</button>
+            <button class="" onclick="getValue('.')">.</button>
+            <button class="" onclick="getValue('+')">+</button>
+            <button class="operator" onclick="calculateValue()">=</button>
+        </div>
+    </div>
+    <script>
+        var inputField = document.getElementById("num");
+        function getValue(value){
+            inputField.value += value;
+        }
+        function removeValue(){
+            inputField.value = "";
+        }
+        function removeLastValue(){
+            var newValue = inputField.value.slice(0,inputField.value.length-1);
+            inputField.value = newValue;            
+        }
+        function calculateValue(){
+            calculatedValue = eval(inputField.value);
+            inputField.value = calculatedValue;
+        }
+    </script>
+</body>
+</html>
